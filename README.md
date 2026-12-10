@@ -1,78 +1,80 @@
 # playwright-qa-skeleton
 
-A small, opinionated starting point for Playwright + TypeScript test automation.
-UI and API suites live in separate folders, Page Objects exist only for reused
-behavior, and fixtures own their setup — so the project stays readable as tests
-grow. No magic, no "framework to learn": it runs locally with two commands and
-is meant to be a clean base you grow into your own project.
+Небольшой стартовый шаблон для автоматизации тестирования на Playwright + TypeScript — бесплатная урезанная версия [QA Automation Starter Kit](https://qa-automation-store.web.app/?utm_source=github&utm_medium=referral&utm_campaign=launch_2026_12&utm_content=repo_intro).
 
-## Why it looks like this
+Два сьюта, и не нужно учить новый фреймворк: UI-тесты лежат в `tests/ui`, API-тесты — в `tests/api`. Page Object'ы заведены только для переиспользуемого поведения, а фикстуры сами готовят своё состояние. Поэтому проект остаётся читаемым, когда тестов становится больше.
 
-Three decisions keep it maintainable over time:
+## Для кого
 
-1. **UI and API suites are split by folder** (`tests/ui`, `tests/api`). They
-   fail for different reasons and should be diagnosable separately.
-2. **Page Objects only for reused behavior.** A selector used once stays in the
-   test; a selector used across tests moves to a page object.
-3. **Fixtures own setup.** A test that receives `homePage` or `api` is
-   guaranteed a ready state — no `beforeEach` ordering to reason about.
+Для начинающих QA-инженеров и ручных тестировщиков, которые переходят в автоматизацию и хотят увидеть, как устроен настоящий проект на Playwright, прежде чем заводить собственный.
 
-## Quick start
+## Почему проект выглядит именно так
+
+Три решения держат его в порядке со временем:
+
+1. **UI- и API-сьюты разделены по папкам** (`tests/ui`, `tests/api`). Они падают по разным причинам, и разбирать их нужно отдельно.
+2. **Page Object — только для переиспользуемого поведения.** Селектор, который нужен один раз, остаётся в тесте; селектор, который ходит из теста в тест, переезжает в page object.
+3. **Фикстуры владеют подготовкой.** Тест, который получает `homePage` или `api`, гарантированно стартует в готовом состоянии — не нужно следить за порядком `beforeEach`.
+
+## Требования
+
+- Node.js 22.20+ (LTS)
+- npm 10+
+
+Каждая зависимость намеренно закреплена на одной точной версии — `@playwright/test` 1.65.1, `typescript` 6.0.3, `@types/node` 22.20.7. Никаких диапазонов с `^`: они уползают на версию, которую никто не запускал. Это те же версии, что и в полном ките, поэтому тест, который проходит здесь, так же ведёт себя и там.
+
+Chromium нужен только для UI-сьюта; API-сьют работает без браузера.
+
+## Быстрый старт
 
 ```bash
-# replace with your repo URL
-git clone https://github.com/<your-username>/playwright-qa-skeleton.git
+git clone https://github.com/IgorKoryapin/playwright-qa-skeleton.git
 cd playwright-qa-skeleton
 npm install
-npx playwright install chromium
+npx playwright install chromium   # только для UI-сьюта
 ```
 
-Run the suites:
+## Запуск сьютов
 
 ```bash
-npm run test:api    # no browser needed — hits a public REST API
-npm run test:ui     # needs Chromium — checks playwright.dev
-npm run test        # both
-npm run typecheck   # strict tsc, no unused locals
+npm run test:api    # браузер не нужен — тесты ходят в публичный REST API
+npm run test:ui     # нужен Chromium — тесты проверяют playwright.dev
+npm run test        # оба сьюта
+npm run typecheck   # строгий tsc, без неиспользуемых локальных переменных
+npm run report      # открыть последний HTML-отчёт
 ```
 
-The API suite works without a browser, so it's a fast way to smoke-test the
-setup before installing Chromium.
+API-сьют работает без браузера, поэтому это быстрый способ проверить, что всё настроено, ещё до установки Chromium.
 
-## Structure
+## Структура
 
 ```
 .
-├── playwright.config.ts      # two projects: ui + api
-├── tsconfig.json             # strict TypeScript
+├── playwright.config.ts      # два проекта: ui + api
+├── tsconfig.json             # строгий TypeScript
 ├── pages/
-│   ├── BasePage.ts           # shared navigation / waiting rules
-│   └── PlaywrightHomePage.ts # selectors for playwright.dev
+│   ├── BasePage.ts           # общие правила навигации и ожиданий
+│   └── PlaywrightHomePage.ts # селекторы для playwright.dev
 ├── fixtures/
-│   ├── test.ts               # UI fixture
-│   └── api.ts                # API fixture (no browser)
+│   ├── test.ts               # фикстура для UI
+│   └── api.ts                # фикстура для API (без браузера)
 ├── helpers/
-│   └── apiClient.ts          # thin wrapper over APIRequestContext
+│   └── apiClient.ts          # тонкая обёртка над APIRequestContext
 └── tests/
-    ├── ui/home.spec.ts       # smoke tests
-    └── api/posts.spec.ts     # contract tests
+    ├── ui/home.spec.ts       # smoke-тесты
+    └── api/posts.spec.ts     # контрактные тесты
 ```
 
-`BASE_URL` and `API_URL` default to public sites, so the tests run
-out-of-the-box. Override them with environment variables to point the suites at
-your own app and API.
+`BASE_URL` и `API_URL` по умолчанию указывают на публичные сайты, поэтому тесты работают сразу после установки. Переопределите их через переменные окружения, чтобы направить сьюты на своё приложение и API.
 
-## What's deliberately not here
+## Чего здесь намеренно нет
 
-No database layer, no CI sharding, no multi-language docs, no AI prompts. This
-is a starter, not the whole kitchen.
+Ни слоя базы данных, ни Docker Compose, ни шардирования в CI, ни документации на двух языках, ни AI-промптов. Это стартер, а не вся кухня — пробелы сделаны специально, чтобы перед превращением в свой проект почти ничего не пришлось удалять.
 
-If you want the full project — Docker Compose for PostgreSQL, GitHub Actions
-across 5 shards with a merged HTML report, RU/EN documentation, and 30 AI
-prompts for typical QA tasks — it's packaged as a one-time digital product:
+Если хочется начать сразу с этих слоёв — PostgreSQL в Docker Compose, GitHub Actions на 5 шардах с общим HTML-отчётом, документация на русском и английском и 30 AI-промптов для повседневных задач в автотестировании, — всё это собрано в один цифровой продукт:
 
-👉 **QA Automation Starter Kit** — <https://qa-automation-store.web.app/en/?utm_source=github&utm_medium=referral&utm_campaign=launch_2026_12&utm_content=repo_readme>
+👉 **[QA Automation Starter Kit](https://qa-automation-store.web.app/?utm_source=github&utm_medium=referral&utm_campaign=launch_2026_12&utm_content=repo_readme)** — сайт на русском и английском.
 
-## License
+## Лицензия
 
-MIT — see [LICENSE](LICENSE).
+MIT — см. [LICENSE](LICENSE).
