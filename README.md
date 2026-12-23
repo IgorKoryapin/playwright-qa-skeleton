@@ -1,4 +1,6 @@
-# playwright-qa-skeleton
+# Бесплатный шаблон автоматизации тестирования на Playwright + TypeScript
+
+[English quickstart](README.en.md)
 
 Небольшой стартовый шаблон для автоматизации тестирования на Playwright + TypeScript — бесплатная урезанная версия [QA Automation Starter Kit](https://qa-automation-store.web.app/?utm_source=github&utm_medium=referral&utm_campaign=launch_2026_12&utm_content=repo_intro).
 
@@ -21,7 +23,7 @@
 - Node.js 22.20+ (LTS)
 - npm 10+
 
-Каждая зависимость намеренно закреплена на одной точной версии — `@playwright/test` 1.65.1, `typescript` 6.0.3, `@types/node` 22.20.7. Никаких диапазонов с `^`: они уползают на версию, которую никто не запускал. Это те же версии, что и в полном ките, поэтому тест, который проходит здесь, так же ведёт себя и там.
+Каждая зависимость намеренно закреплена на одной точной версии — `@playwright/test` 1.65.1, `typescript` 6.0.3, `@types/node` 22.20.7. Никаких диапазонов с `^`: они уползают на версию, которую никто не запускал. Версии в бесплатной и полной версиях могут различаться: актуальные требования к полной версии смотрите на сайте.
 
 Chromium нужен только для UI-сьюта; API-сьют работает без браузера.
 
@@ -30,7 +32,7 @@ Chromium нужен только для UI-сьюта; API-сьют работа
 ```bash
 git clone https://github.com/IgorKoryapin/playwright-qa-skeleton.git
 cd playwright-qa-skeleton
-npm install
+npm ci
 npx playwright install chromium   # только для UI-сьюта
 ```
 
@@ -67,13 +69,28 @@ API-сьют работает без браузера, поэтому это б�
 
 `BASE_URL` и `API_URL` по умолчанию указывают на публичные сайты, поэтому тесты работают сразу после установки. Переопределите их через переменные окружения, чтобы направить сьюты на своё приложение и API.
 
-## Чего здесь намеренно нет
+## Бесплатный шаблон и полная версия: в чём разница
 
-Ни слоя базы данных, ни Docker Compose, ни шардирования в CI, ни документации на двух языках, ни AI-промптов. Это стартер, а не вся кухня — пробелы сделаны специально, чтобы перед превращением в свой проект почти ничего не пришлось удалять.
+| Возможность | Бесплатный шаблон | QA Automation Starter Kit |
+| --- | --- | --- |
+| Playwright + TypeScript | Да | Да |
+| UI- и API-тесты | Да | Да |
+| Page Object Model и fixtures | Да | Да |
+| Тесты с PostgreSQL | Нет | Да |
+| Docker Compose для локальной БД | Нет | Да |
+| GitHub Actions: 5 шардов и объединённый HTML-отчёт | Нет | Да |
+| Документация по установке и запуску на RU/EN | README репозитория | Да |
+| 30 AI-промптов для QA Automation | Нет | Да |
 
-Если хочется начать сразу с этих слоёв — PostgreSQL в Docker Compose, GitHub Actions на 5 шардах с общим HTML-отчётом, документация на русском и английском и 30 AI-промптов для повседневных задач в автотестировании, — всё это собрано в один цифровой продукт:
+Начните с бесплатного шаблона, если нужно разобраться в UI- и API-тестировании. Если для первого проекта дополнительно нужны проверка базы данных, инфраструктура в Docker и готовый пример CI, посмотрите полную версию.
 
-👉 **[QA Automation Starter Kit](https://qa-automation-store.web.app/?utm_source=github&utm_medium=referral&utm_campaign=launch_2026_12&utm_content=repo_readme)** — сайт на русском и английском.
+**[Посмотреть полный комплект и цену](https://qa-automation-store.web.app/?utm_source=github&utm_medium=referral&utm_campaign=launch_2026_12&utm_content=repo_readme#included)**
+
+## Бесплатные практические материалы
+
+- [Playwright с нуля: пошаговый гайд с примерами](https://qa-automation-store.web.app/blog/playwright-s-nulya-avtotesty.html?utm_source=github&utm_medium=referral&utm_campaign=launch_2026_12&utm_content=repo_guide_playwright)
+- [API-тесты на Playwright: request, авторизация и схемы](https://qa-automation-store.web.app/blog/api-testy-na-playwright.html?utm_source=github&utm_medium=referral&utm_campaign=launch_2026_12&utm_content=repo_guide_api)
+- [Как стать QA Automation с нуля: план на три месяца](https://qa-automation-store.web.app/blog/kak-stat-qa-avtomatizatorom.html?utm_source=github&utm_medium=referral&utm_campaign=launch_2026_12&utm_content=repo_guide_career)
 
 ## Лицензия
 
