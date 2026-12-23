@@ -61,6 +61,8 @@ Choose the free skeleton if you want to explore the basics. If your project also
 
 ## Free learning resource
 
+[Debugging flaky Playwright tests: practical checklist](docs/playwright-debugging-checklist.md) — trace analysis, repeat runs, environment checks and CI troubleshooting.
+
 [How to build a Playwright TypeScript test framework](https://qa-automation-store.web.app/blog/playwright-typescript-framework.html?utm_source=github&utm_medium=referral&utm_campaign=launch_2026_12&utm_content=readme_en_guide) — a practical architecture guide covering Page Objects, fixtures, API tests, database checks and CI.
 
 ## License
