@@ -88,6 +88,8 @@ API-сьют работает без браузера, поэтому это б�
 
 ## Бесплатные практические материалы
 
+- [Чек-лист отладки нестабильных Playwright-тестов (EN)](docs/playwright-debugging-checklist.md) — диагностика UI/API, Trace Viewer, параллельность и CI.
+
 - [Playwright с нуля: пошаговый гайд с примерами](https://qa-automation-store.web.app/blog/playwright-s-nulya-avtotesty.html?utm_source=github&utm_medium=referral&utm_campaign=launch_2026_12&utm_content=repo_guide_playwright)
 - [API-тесты на Playwright: request, авторизация и схемы](https://qa-automation-store.web.app/blog/api-testy-na-playwright.html?utm_source=github&utm_medium=referral&utm_campaign=launch_2026_12&utm_content=repo_guide_api)
 - [Как стать QA Automation с нуля: план на три месяца](https://qa-automation-store.web.app/blog/kak-stat-qa-avtomatizatorom.html?utm_source=github&utm_medium=referral&utm_campaign=launch_2026_12&utm_content=repo_guide_career)
