@@ -88,6 +88,9 @@ API-сьют работает без браузера, поэтому это б�
 
 ## Бесплатные практические материалы
 
+- [Пять шардов Playwright: реальные CI-замеры и методика сравнения](docs/sharding-benchmark-ru.md) — три успешных прогона, CSV и честные ограничения замера.
+
+
 - [Чек-лист отладки нестабильных Playwright-тестов (EN)](docs/playwright-debugging-checklist.md) — диагностика UI/API, Trace Viewer, параллельность и CI.
 
 - [Playwright с нуля: пошаговый гайд с примерами](https://qa-automation-store.web.app/blog/playwright-s-nulya-avtotesty.html?utm_source=github&utm_medium=referral&utm_campaign=launch_2026_12&utm_content=repo_guide_playwright)
