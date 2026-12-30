@@ -6,6 +6,10 @@ A small, MIT-licensed Playwright + TypeScript project for manual testers transit
 
 This repository is the free edition. Use it independently for learning or adapt it to your project.
 
+## Feedback: QA Skeleton pilot
+
+Try the API and UI suites and share your experience in the [feedback thread](https://github.com/IgorKoryapin/playwright-qa-skeleton/issues/2). Failed setup is useful too: feedback helps improve documentation and code. The thread explains the first 10 participant pilot.
+
 ## Quick start
 
 Requirements: Node.js 22.20+ and npm 10+.
