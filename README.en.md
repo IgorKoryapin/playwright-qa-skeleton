@@ -8,7 +8,7 @@ This repository is the free edition. Use it independently for learning or adapt 
 
 ## Feedback: QA Skeleton pilot
 
-Try the API and UI suites and share your experience in the [feedback thread](https://github.com/IgorKoryapin/playwright-qa-skeleton/issues/2). Failed setup is useful too: feedback helps improve documentation and code. The thread explains the first 10 participant pilot.
+Try installing dependencies and running the API suite (no browser required); UI tests are optional. Share your experience in the [feedback thread](https://github.com/IgorKoryapin/playwright-qa-skeleton/issues/2). Failed setup is useful too: feedback helps improve documentation and code. The thread explains the first 10 participant pilot.
 
 ## Quick start
 
@@ -19,6 +19,11 @@ git clone https://github.com/IgorKoryapin/playwright-qa-skeleton.git
 cd playwright-qa-skeleton
 npm ci
 npm run test:api
+```
+
+Optional: try the UI suite by installing Chromium separately:
+
+```bash
 npx playwright install chromium
 npm run test:ui
 ```
